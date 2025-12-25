@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Review</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1c1c1c, #2b2b2b);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 500px;
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ff9800;
+      color: #000;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ffc107;
+    }
+
+    .home-btn {
+      background: #4caf50;
+    }
+
+    .home-btn:hover {
+      background: #66bb6a;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GAME COMPLETED PLACEHOLDER -->
+  <div id="gameContainer" class="container">
+    <h2>🎮 All Games Completed!</h2>
+    <p>You survived everything. Respect.</p>
+    <button onclick="showReview()">Go to Review</button>
+    <button class="home-btn" onclick="goHome()">Home</button>
+  </div>
+
+  <!-- REVIEW PAGE -->
+  <div id="reviewPage" class="container hidden">
+    <h2>📝 Review of Games</h2>
+
+    <input
+      type="text"
+      id="reviewName"
+      placeholder="Your name (optional)"
+    >
+
+    <textarea
+      id="reviewText"
+      rows="6"
+      placeholder="Type your honest review here..."
+    ></textarea>
+
+    <button onclick="submitReview()">Submit Review</button>
+    <button onclick="restartGame()">Restart Game</button>
+    <button class="home-btn" onclick="goHome()">Home</button>
+  </div>
+
+  <script>
+    const webhookURL = "https://discord.com/api/webhooks/1453144187200475257/q_Pv2fWEv0rbjIKW1nxtzm97cZgBFeOug4uuAOWB-UPbhz6dMoALmE3iUKIKDvCxDzs4";
+
+    function showReview() {
+      document.getElementById("gameContainer").classList.add("hidden");
+      document.getElementById("reviewPage").classList.remove("hidden");
+    }
+
+    function submitReview() {
+      const name = document.getElementById("reviewName").value || "Anonymous Player";
+      const review = document.getElementById("reviewText").value.trim();
+
+      if (!review) {
+        alert("Please type your review before submitting!");
+        return;
+      }
+
+      fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `**📝 Review of Games**\n**Player:** ${name}\n\n${review}`
+        })
+      })
+      .then(() => {
+        alert("Your review has been sent! 🚀");
+        document.getElementById("reviewText").value = "";
+      })
+      .catch(() => alert("Error sending review. Try again."));
+    }
+
+    function restartGame() {
+      location.reload();
+    }
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

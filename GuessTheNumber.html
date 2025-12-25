@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess The Number</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #1e88e5, #90caf9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      width: 90%;
+      max-width: 360px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #1976d2;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .lose {
+      color: #d32f2f;
+    }
+
+    .win {
+      color: #2e7d32;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>🤔 Guess The Number</h2>
+
+    <select id="level">
+      <option value="easy">Easy (1–10)</option>
+      <option value="medium">Medium (1–50)</option>
+      <option value="hard">Hard (1–100)</option>
+      <option value="extreme">Extreme (1–500)</option>
+    </select>
+
+    <button onclick="startGame()">Start Game</button>
+    <a href="games.html">
+      <button>Back to Games</button>
+    </a>
+
+    <div id="game" style="display:none;">
+      <input type="number" id="guessInput" placeholder="Enter your guess">
+      <button onclick="checkGuess()">Submit Guess</button>
+      <div class="message" id="feedback"></div>
+      <div class="message" id="attempts"></div>
+    </div>
+  </div>
+
+<script>
+  let secretNumber, maxAttempts, attemptsLeft;
+
+  const roastMessages = [
+    "Ni oru potti thanne 😌",
+    "Ninakk thalachor ondo 🤔",
+    "Adthath jayichille ni loka potti",
+    "Ingane ang thokkunne sheri alla tto",
+    "Ith ninakk pattiya game allaan thonnunn, thalachor illallo",
+    "Orannam enkilum sheri aakk potti"
+  ];
+
+  const winMessages = [
+    "Sherikkum budhi undallo 😏",
+    "Ee vattam ni jayichu 👏",
+    "Guess correct. Respect +1 🧠",
+    "Ok… ith casual alla 😌",
+    "Nalla move aanu, njan kandilla 😎",
+    "Ithokke oru game aanenn karuthiyilla… nice 👌",
+    "Correct! Ippo mind settle aayi 😄",
+    "Ayyo, ith njan expect cheythilla 😳"
+  ];
+
+  function startGame() {
+    const level = document.getElementById("level").value;
+
+    if (level === "easy") {
+      secretNumber = rand(1, 10);
+      maxAttempts = Infinity;
+    } else if (level === "medium") {
+      secretNumber = rand(1, 50);
+      maxAttempts = 10;
+    } else if (level === "hard") {
+      secretNumber = rand(1, 100);
+      maxAttempts = 7;
+    } else {
+      secretNumber = rand(1, 500);
+      maxAttempts = 5;
+    }
+
+    attemptsLeft = maxAttempts;
+    document.getElementById("game").style.display = "block";
+    document.getElementById("feedback").textContent = "";
+    updateAttempts();
+  }
+
+  function checkGuess() {
+    const input = document.getElementById("guessInput");
+    const guess = Number(input.value);
+    input.value = "";
+
+    if (!guess) return;
+
+    if (guess === secretNumber) {
+      const winMsg = winMessages[Math.floor(Math.random() * winMessages.length)];
+      document.getElementById("feedback").textContent = "🎉 " + winMsg;
+      document.getElementById("feedback").className = "message win";
+      return;
+    }
+
+    attemptsLeft--;
+    updateAttempts();
+
+    if (attemptsLeft <= 0) {
+      const roast = roastMessages[Math.floor(Math.random() * roastMessages.length)];
+      document.getElementById("feedback").textContent =
+        roast + " 😭 (Number was " + secretNumber + ")";
+      document.getElementById("feedback").className = "message lose";
+      return;
+    }
+
+    document.getElementById("feedback").textContent =
+      guess > secretNumber ? "Too high 📉" : "Too low 📈";
+    document.getElementById("feedback").className = "message";
+  }
+
+  function updateAttempts() {
+    document.getElementById("attempts").textContent =
+      attemptsLeft === Infinity
+        ? "Attempts: Unlimited"
+        : "Attempts left: " + attemptsLeft;
+  }
+
+  function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+</script>
+
+</body>
+</html>

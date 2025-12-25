@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" content="width=device-width">
+  <title>Click Speed Challenge</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: white;
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #clickBtn {
+      background: #22c55e;
+      color: black;
+      display: none;
+    }
+
+    #startBtn {
+      background: #3b82f6;
+      color: white;
+    }
+
+    #restartBtn, #resetBtn {
+      background: #f97316;
+      color: white;
+      display: none;
+    }
+
+    #score, #timer {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🖱️ Click Speed Challenge</h1>
+  <p>Click as fast as you can!</p>
+
+  <button id="startBtn">Start Game</button>
+  <button id="clickBtn">CLICK ME!</button>
+  <div id="timer">Time: 5 Sec</div>
+  <div id="score">Score: 0</div>
+
+  <div id="finalScore"></div>
+  <button id="restartBtn">Restart</button>
+  <button id="resetBtn">Reset</button>
+  <a href="games.html">
+    <button>Back to Games</button>
+  </a>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const clickBtn = document.getElementById("clickBtn");
+    const timerText = document.getElementById("timer");
+    const scoreText = document.getElementById("score");
+    const finalScoreDiv = document.getElementById("finalScore");
+    const restartBtn = document.getElementById("restartBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let score = 0;
+    let cumulativeScore = 0;
+    let timeLeft = 5;
+    let timer;
+
+    function startGame() {
+      score = 0;
+      timeLeft = 5;
+
+      scoreText.textContent = "Score: " + cumulativeScore;
+      timerText.textContent = "Time: " + timeLeft;
+
+      clickBtn.style.display = "inline-block";
+      startBtn.disabled = true;
+      restartBtn.style.display = "none";
+      resetBtn.style.display = "none";
+      finalScoreDiv.textContent = "";
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timerText.textContent = "Time: " + timeLeft;
+
+        if (timeLeft === 0) {
+          clearInterval(timer);
+          clickBtn.style.display = "none";
+          startBtn.disabled = false;
+          cumulativeScore += score;
+          finalScoreDiv.textContent = "You clicked " + score + " times this round. Total: " + cumulativeScore;
+          restartBtn.style.display = "inline-block";
+          resetBtn.style.display = "inline-block";
+        }
+      }, 1000);
+    }
+
+    startBtn.onclick = startGame;
+
+    clickBtn.onclick = function() {
+      score++;
+      scoreText.textContent = "Score: " + (cumulativeScore + score);
+    };
+
+    restartBtn.onclick = function() {
+      startGame(); // start a new round, cumulativeScore keeps previous
+    };
+
+    resetBtn.onclick = function() {
+      cumulativeScore = 0;
+      startGame(); // start fresh
+    };
+  </script>
+
+</body>
+</html>

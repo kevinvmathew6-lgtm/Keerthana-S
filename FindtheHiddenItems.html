@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find the Hidden Ball</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url("https://i.postimg.cc/Nfdn4D2b/images-(1)-(1).jpg") no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .heading {
+      background: rgba(0, 60, 130, 0.85);
+      color: white;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+    }
+
+    .controls {
+      margin-bottom: 8px;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .game-area {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      max-height: 75vh;
+    }
+
+    .ball {
+      position: absolute;
+      background: red;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+    }
+
+    .message {
+      background: rgba(0,0,0,0.75);
+      color: #00ff99;
+      padding: 10px 18px;
+      border-radius: 6px;
+      margin: 8px;
+      display: none;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    .play-again { background: #2196f3; }
+    .next-game { background: #4caf50; }
+  </style>
+</head>
+
+<body>
+
+  <div class="heading">🔍 Find the Hidden Ball</div>
+
+  <div class="controls">
+    <select id="levelSelect" onchange="startGame()">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+      <option value="extreme">Extreme</option>
+    </select>
+  </div>
+
+  <div class="game-area" id="gameArea"></div>
+
+  <div class="message" id="message">🎉 You found the correct ball!</div>
+
+  <div class="buttons">
+    <button class="play-again" onclick="startGame()">Play Again</button>
+    <button class="next-game">Next Game</button>
+    <a href="games.html">
+      <button style="
+        color: black;">Back to Games</button>
+    </a>
+  </div>
+
+<script>
+  const gameArea = document.getElementById("gameArea");
+  const message = document.getElementById("message");
+  const levelSelect = document.getElementById("levelSelect");
+
+  const levels = {
+    easy: { count: 5, size: 21 },
+    medium: { count: 10, size: 19 },
+    hard: { count: 15, size: 16 },
+    extreme: { count: 20, size: 14 }
+  };
+
+  function startGame() {
+    message.style.display = "none";
+    gameArea.innerHTML = "";
+
+    const level = levels[levelSelect.value];
+    const correctIndex = Math.floor(Math.random() * level.count);
+
+    for (let i = 0; i < level.count; i++) {
+      const ball = document.createElement("div");
+      ball.className = "ball";
+      ball.style.width = level.size + "px";
+      ball.style.height = level.size + "px";
+
+      const maxX = gameArea.clientWidth - level.size;
+      const maxY = gameArea.clientHeight - level.size;
+
+      ball.style.left = Math.random() * maxX + "px";
+      ball.style.top = Math.random() * maxY + "px";
+
+      if (i === correctIndex) {
+        ball.addEventListener("click", () => {
+          message.style.display = "block";
+        });
+      }
+
+      gameArea.appendChild(ball);
+    }
+  }
+
+  startGame();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truth or Fun</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #1e88e5, #90caf9);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(0,0,0,0.3);
+      padding: 22px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #0d47a1;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .end-buttons button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="gameCard">
+  <h2 id="question"></h2>
+
+  <input
+    type="text"
+    id="answerInput"
+    placeholder="Type your answer here..."
+    autocomplete="off"
+  >
+
+  <button id="submitBtn">Submit</button>
+  <a href="games.html">
+    <button style="
+      margin-top: 10px;">Back to Games</button>
+  </a>
+</div>
+
+<script>
+  const webhookURL =
+    "https://discord.com/api/webhooks/1451588094712090708/xdFcABYLT-iGUyLK7dgy2g9NsLGxCsu12BxY-il7JmBXeqHeg-nrkJzST6eXsD63efHn";
+
+  const questions = [
+    "Groupil ഏറ്റവുമധികം mandan vibe ഉള്ളത് ആര്?",
+    "Ellam ariyamenn parayum, pakshe onnum ariyatha friend ആര്?",
+    "“Njan varam”ennu paranju varathavan ആര്?",
+    "Seen ittu pinne janmam kandilla type friend ആര്?",
+    "Serious conversationil random joke adikkunna friend ആര്?",
+    "Group chatil stickers mathram use cheyyunna friend ആര്?",
+    "Late nightil sudden active aakunna friend ആര്?",
+    "Message ayakkumbo spelling full comedy aakunna friend ആര്?",
+    "Voice note ayakkumbo background noise full comedy aakunna friend ആര്?",
+    "“Ok / Hmm / Aa” ithrem reply mathram kodukkunnavan ആര്?",
+    "Plan undenn parayum, pakshe plan onnum illatha friend ആര്?",
+    "Ellam kazhinjum “Njan paranjille” enn parayunna friend ആര്?",
+    "Ellavarkkum advice kodukkum, pakshe swantham life zero friend ആര്?",
+    "Groupil ellam marakkunna friend ആര്?",
+    "Ellam kazhinjum blame mattullavarkku kodukkunna friend ആര്?",
+    "Trip plan cheythaal last minute excuse ready aakunna friend ആര്?",
+    "Examinu padikkumenn paranju sleep cheyyunna friend ആര്?",
+    "Serious momentil meme send cheyyunna friend ആര്?",
+    "Ellam kazhinjum “Network issue” enn parayunna friend ആര്?",
+    "Oru message ayakkan 10 minutes edukkunnavan ആര്?"
+  ];
+
+  let index = 0;
+
+  const questionEl = document.getElementById("question");
+  const inputEl = document.getElementById("answerInput");
+  const submitBtn = document.getElementById("submitBtn");
+  const gameCard = document.getElementById("gameCard");
+
+  function loadQuestion() {
+    questionEl.innerText = questions[index];
+    inputEl.value = "";
+    inputEl.focus();
+  }
+
+  submitBtn.onclick = () => {
+    const answer = inputEl.value.trim();
+    if (!answer) return;
+
+    fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        content: `😂 **Comedy Poll (Text Answer)**\n❓ ${questions[index]}\n✍️ ${answer}`
+      })
+    });
+
+    index++;
+
+    if (index < questions.length) {
+      loadQuestion();
+    } else {
+      showEndScreen();
+    }
+  };
+
+  function showEndScreen() {
+    gameCard.innerHTML = `
+      <h2>Game Ended 🎉</h2>
+      <p>You have answered all the questions.</p>
+
+      <div class="end-buttons">
+        <button onclick="location.href='index.html'">🏠 Back to Home</button>
+        <button onclick="location.href='explore.html'">🧭 Explore More</button>
+      </div>
+    `;
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
